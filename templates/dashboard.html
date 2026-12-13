@@ -1,0 +1,486 @@
+{% extends "base.html" %}
+
+{% block title %}Live Predictor & Multi-City Regional Intelligence — AeroRiskAI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header Banner -->
+    <div class="flex-between flex-wrap gap-4 align-center mb-5">
+        <div>
+            <h1 class="page-title text-light font-extrabold mb-1 flex-align gap-2">
+                <i data-lucide="activity" class="text-accent icon-md"></i> Air Quality Health Risk Predictor
+            </h1>
+            <p class="text-muted fs-sm">Multi-city predictive intelligence system powered by Scratch Logistic Regression & Deep Learning time-series forecasting.</p>
+        </div>
+        <div class="flex-align gap-3">
+            <a href="/download/excel" class="btn btn-secondary btn-sm">
+                <i data-lucide="file-spreadsheet" class="text-emerald icon-sm me-1"></i> Excel Report
+            </a>
+            <a href="/download/powerbi" class="btn btn-secondary btn-sm">
+                <i data-lucide="pie-chart" class="text-amber icon-sm me-1"></i> Power BI Template
+            </a>
+        </div>
+    </div>
+
+    <!-- National Risk Summary Strip & Regional City Selector -->
+    <div class="card p-4 mb-5" id="city-selector-section">
+        <div class="flex-between align-center mb-4 flex-wrap gap-3">
+            <div>
+                <h3 class="card-title text-light flex-align gap-2">
+                    <i data-lucide="map-pin" class="text-accent icon-sm"></i> Regional Telemetry Stations (11 Cities)
+                </h3>
+                <p class="text-muted fs-xs">Select any CPCB monitoring station to load telemetry parameters and compute early health advisories.</p>
+            </div>
+
+            <!-- National Summary Strip with Clickable Risk Filters -->
+            <div class="national-summary-strip flex-align gap-3 p-2 card-panel">
+                <span class="fs-xs text-muted font-semibold ms-1">National Risk Summary:</span>
+                <div class="summary-filter-item active" data-filter="all">
+                    <span class="dot dot-cyan"></span> All (<span id="count-all">11</span>)
+                </div>
+                <div class="summary-filter-item" data-filter="Severe">
+                    <span class="dot dot-red"></span> Severe (<span id="count-severe">3</span>)
+                </div>
+                <div class="summary-filter-item" data-filter="Poor">
+                    <span class="dot dot-orange"></span> Poor (<span id="count-poor">2</span>)
+                </div>
+                <div class="summary-filter-item" data-filter="Moderate">
+                    <span class="dot dot-amber"></span> Moderate (<span id="count-moderate">4</span>)
+                </div>
+                <div class="summary-filter-item" data-filter="Satisfactory">
+                    <span class="dot dot-green"></span> Satisfactory (<span id="count-good">2</span>)
+                </div>
+            </div>
+        </div>
+
+        <!-- Regional Groupings Container -->
+        <div class="flex-column gap-5">
+            <!-- Region 1: North India -->
+            <div class="region-group">
+                <div class="region-header mb-3 flex-align gap-2">
+                    <span class="region-accent-bar bg-cyan"></span>
+                    <h4 class="text-light font-bold fs-sm tracking-wider uppercase flex-align gap-2">
+                        <i data-lucide="compass" class="text-accent icon-xs"></i> North India (Gangetic & Stubble Belt)
+                    </h4>
+                </div>
+                <div class="region-grid">
+                    <div class="card city-selector-card active risk-severe" data-city="Delhi" data-risk="Severe" data-aqi="319.2" data-state="NCR">
+                        <div class="flex-between align-center mb-1">
+                            <span class="city-name text-light">Delhi</span>
+                            <span class="badge badge-danger">Severe</span>
+                        </div>
+                        <div class="city-state-label">NCR • Anand Vihar</div>
+                        <div class="tooltip-preview">AQI: 319.2 • Updated 10m ago</div>
+                    </div>
+
+                    <div class="card city-selector-card risk-severe" data-city="Lucknow" data-risk="Severe" data-aqi="298.5" data-state="Uttar Pradesh">
+                        <div class="flex-between align-center mb-1">
+                            <span class="city-name text-light">Lucknow</span>
+                            <span class="badge badge-danger">Severe</span>
+                        </div>
+                        <div class="city-state-label">Uttar Pradesh • Talkatora</div>
+                        <div class="tooltip-preview">AQI: 298.5 • Updated 15m ago</div>
+                    </div>
+
+                    <div class="card city-selector-card risk-poor" data-city="Kanpur" data-risk="Poor" data-aqi="285.0" data-state="Uttar Pradesh">
+                        <div class="flex-between align-center mb-1">
+                            <span class="city-name text-light">Kanpur</span>
+                            <span class="badge badge-warning">Poor</span>
+                        </div>
+                        <div class="city-state-label">Uttar Pradesh • Nehru Nagar</div>
+                        <div class="tooltip-preview">AQI: 285.0 • Updated 12m ago</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Region 2: West India -->
+            <div class="region-group">
+                <div class="region-header mb-3 flex-align gap-2">
+                    <span class="region-accent-bar bg-amber"></span>
+                    <h4 class="text-light font-bold fs-sm tracking-wider uppercase flex-align gap-2">
+                        <i data-lucide="sun" class="text-amber icon-xs"></i> West India (Arid & Coastal Belt)
+                    </h4>
+                </div>
+                <div class="region-grid">
+                    <div class="card city-selector-card risk-moderate" data-city="Mumbai" data-risk="Moderate" data-aqi="162.4" data-state="Maharashtra">
+                        <div class="flex-between align-center mb-1">
+                            <span class="city-name text-light">Mumbai</span>
+                            <span class="badge badge-amber">Moderate</span>
+                        </div>
+                        <div class="city-state-label">Maharashtra • Bandra Kurla</div>
+                        <div class="tooltip-preview">AQI: 162.4 • Updated 8m ago</div>
+                    </div>
+
+                    <div class="card city-selector-card risk-poor" data-city="Jaipur" data-risk="Poor" data-aqi="225.8" data-state="Rajasthan">
+                        <div class="flex-between align-center mb-1">
+                            <span class="city-name text-light">Jaipur</span>
+                            <span class="badge badge-warning">Poor</span>
+                        </div>
+                        <div class="city-state-label">Rajasthan • Adarsh Nagar</div>
+                        <div class="tooltip-preview">AQI: 225.8 • Updated 20m ago</div>
+                    </div>
+
+                    <div class="card city-selector-card risk-moderate" data-city="Ahmedabad" data-risk="Moderate" data-aqi="188.0" data-state="Gujarat">
+                        <div class="flex-between align-center mb-1">
+                            <span class="city-name text-light">Ahmedabad</span>
+                            <span class="badge badge-amber">Moderate</span>
+                        </div>
+                        <div class="city-state-label">Gujarat • Maninagar</div>
+                        <div class="tooltip-preview">AQI: 188.0 • Updated 25m ago</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Region 3: South India -->
+            <div class="region-group">
+                <div class="region-header mb-3 flex-align gap-2">
+                    <span class="region-accent-bar bg-green"></span>
+                    <h4 class="text-light font-bold fs-sm tracking-wider uppercase flex-align gap-2">
+                        <i data-lucide="waves" class="text-emerald icon-xs"></i> South India (Peninsular Plateau & Coast)
+                    </h4>
+                </div>
+                <div class="region-grid">
+                    <div class="card city-selector-card risk-satisfactory" data-city="Chennai" data-risk="Satisfactory" data-aqi="82.1" data-state="Tamil Nadu">
+                        <div class="flex-between align-center mb-1">
+                            <span class="city-name text-light">Chennai</span>
+                            <span class="badge badge-success">Satisfactory</span>
+                        </div>
+                        <div class="city-state-label">Tamil Nadu • Velachery</div>
+                        <div class="tooltip-preview">AQI: 82.1 • Updated 5m ago</div>
+                    </div>
+
+                    <div class="card city-selector-card risk-satisfactory" data-city="Bengaluru" data-risk="Satisfactory" data-aqi="68.5" data-state="Karnataka">
+                        <div class="flex-between align-center mb-1">
+                            <span class="city-name text-light">Bengaluru</span>
+                            <span class="badge badge-success">Satisfactory</span>
+                        </div>
+                        <div class="city-state-label">Karnataka • BTM Layout</div>
+                        <div class="tooltip-preview">AQI: 68.5 • Updated 14m ago</div>
+                    </div>
+
+                    <div class="card city-selector-card risk-moderate" data-city="Hyderabad" data-risk="Moderate" data-aqi="124.0" data-state="Telangana">
+                        <div class="flex-between align-center mb-1">
+                            <span class="city-name text-light">Hyderabad</span>
+                            <span class="badge badge-amber">Moderate</span>
+                        </div>
+                        <div class="city-state-label">Telangana • Sanathnagar</div>
+                        <div class="tooltip-preview">AQI: 124.0 • Updated 18m ago</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Region 4: East India -->
+            <div class="region-group">
+                <div class="region-header mb-3 flex-align gap-2">
+                    <span class="region-accent-bar bg-red"></span>
+                    <h4 class="text-light font-bold fs-sm tracking-wider uppercase flex-align gap-2">
+                        <i data-lucide="cloud-fog" class="text-red icon-xs"></i> East India (Gangetic Basin & Delta)
+                    </h4>
+                </div>
+                <div class="region-grid">
+                    <div class="card city-selector-card risk-moderate" data-city="Kolkata" data-risk="Moderate" data-aqi="195.2" data-state="West Bengal">
+                        <div class="flex-between align-center mb-1">
+                            <span class="city-name text-light">Kolkata</span>
+                            <span class="badge badge-amber">Moderate</span>
+                        </div>
+                        <div class="city-state-label">West Bengal • Jadavpur</div>
+                        <div class="tooltip-preview">AQI: 195.2 • Updated 30m ago</div>
+                    </div>
+
+                    <div class="card city-selector-card risk-severe" data-city="Patna" data-risk="Severe" data-aqi="328.0" data-state="Bihar">
+                        <div class="flex-between align-center mb-1">
+                            <span class="city-name text-light">Patna</span>
+                            <span class="badge badge-danger">Severe</span>
+                        </div>
+                        <div class="city-state-label">Bihar • DRM Office</div>
+                        <div class="tooltip-preview">AQI: 328.0 • Updated 11m ago</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dynamic Selected City Detail Panel -->
+        <div class="card-panel p-4 mt-5 border-left-accent" id="city-detail-panel">
+            <div class="grid grid-12 gap-4 align-center">
+                <div class="col-span-4 flex-align gap-3 border-right-subtle pe-4">
+                    <div class="live-aqi-stat text-center">
+                        <div id="detail-aqi-num" class="fs-2xl font-extrabold text-red">319.2</div>
+                        <div class="fs-xs text-muted text-uppercase tracking-wider">Observed CPCB AQI</div>
+                    </div>
+                    <div>
+                        <h4 id="detail-city-name" class="text-light font-bold">Delhi (NCR)</h4>
+                        <span id="detail-risk-badge" class="badge badge-danger">Severe Risk</span>
+                        <div id="detail-timestamp" class="fs-xs text-muted mt-1"><i data-lucide="clock" class="icon-xs me-1"></i> Telemetry updated 10m ago</div>
+                    </div>
+                </div>
+
+                <div class="col-span-8">
+                    <p id="detail-city-desc" class="fs-sm text-muted leading-relaxed">
+                        Heavy stubble burning crop residue impact in North India, high baseline particulate density (PM₂.₅: 145 µg/m³), and winter atmospheric inversion risk.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Input/Output Grid -->
+    <div class="grid grid-12 gap-5 mb-6 align-stretch">
+        <!-- Left 5 Cols: Redesigned Input Parameters Form (2-column layout, inline suffix units, 44px targets) -->
+        <div class="col-span-5">
+            <div class="card p-4 flex-column justify-between h-full">
+                <div>
+                    <div class="flex-between align-center mb-4">
+                        <h3 class="card-title text-light flex-align gap-2">
+                            <i data-lucide="sliders" class="text-accent icon-sm"></i> Input Parameters
+                        </h3>
+                        <span class="badge badge-accent">Real-Time Telemetry</span>
+                    </div>
+
+                    <form id="prediction-form" class="flex-column gap-4">
+                        <div>
+                            <label class="form-label text-muted">Target Station Dropdown</label>
+                            <select id="input-city" class="form-input">
+                                <option value="Delhi" selected>Delhi (NCR)</option>
+                                <option value="Lucknow">Lucknow (UP)</option>
+                                <option value="Kanpur">Kanpur (UP)</option>
+                                <option value="Mumbai">Mumbai (Maharashtra)</option>
+                                <option value="Jaipur">Jaipur (Rajasthan)</option>
+                                <option value="Ahmedabad">Ahmedabad (Gujarat)</option>
+                                <option value="Chennai">Chennai (Tamil Nadu)</option>
+                                <option value="Bengaluru">Bengaluru (Karnataka)</option>
+                                <option value="Hyderabad">Hyderabad (Telangana)</option>
+                                <option value="Kolkata">Kolkata (West Bengal)</option>
+                                <option value="Patna">Patna (Bihar)</option>
+                            </select>
+                        </div>
+
+                        <!-- 2-Column Inputs Grid with Inline Unit Suffixes -->
+                        <div class="grid grid-2 gap-4">
+                            <div>
+                                <label class="form-label text-muted">PM₂.₅ Concentration</label>
+                                <div class="input-suffix-group">
+                                    <input type="number" id="input-pm25" class="form-input-lg" value="145" min="5" max="500">
+                                    <span class="input-suffix">µg/m³</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="form-label text-muted">PM₁₀ Concentration</label>
+                                <div class="input-suffix-group">
+                                    <input type="number" id="input-pm10" class="form-input-lg" value="260" min="10" max="800">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-2 gap-4">
+                            <div>
+                                <label class="form-label text-muted">NO₂ Level</label>
+                                <div class="input-suffix-group">
+                                    <input type="number" id="input-no2" class="form-input-lg" value="48" min="2" max="200">
+                                    <span class="input-suffix">µg/m³</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="form-label text-muted">SO₂ Level</label>
+                                <div class="input-suffix-group">
+                                    <input type="number" id="input-so2" class="form-input-lg" value="16" min="1" max="100">
+                                    <span class="input-suffix">µg/m³</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-2 gap-4">
+                            <div>
+                                <label class="form-label text-muted">CO Level</label>
+                                <div class="input-suffix-group">
+                                    <input type="number" id="input-co" class="form-input-lg" value="1.5" step="0.1" min="0.1" max="10">
+                                    <span class="input-suffix">mg/m³</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="form-label text-muted">Temperature</label>
+                                <div class="input-suffix-group">
+                                    <input type="number" id="input-temp" class="form-input-lg" value="24" min="0" max="50">
+                                    <span class="input-suffix">°C</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-2 gap-4">
+                            <div>
+                                <label class="form-label text-muted">Relative Humidity</label>
+                                <div class="input-suffix-group">
+                                    <input type="number" id="input-humidity" class="form-input-lg" value="65" min="10" max="100">
+                                    <span class="input-suffix">%</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="form-label text-muted">Wind Speed</label>
+                                <div class="input-suffix-group">
+                                    <input type="number" id="input-wind" class="form-input-lg" value="9" min="1" max="60">
+                                    <span class="input-suffix">km/h</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Seasonal Risk Checkboxes -->
+                        <div class="card-panel p-3 flex-column gap-2 mt-1">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="check-stubble" checked>
+                                <span class="checkmark"></span>
+                                <span class="fs-sm text-light">Stubble Burning Season (Oct–Nov)</span>
+                            </label>
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="check-diwali">
+                                <span class="checkmark"></span>
+                                <span class="fs-sm text-light">Diwali Fireworks Surge Window</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" id="predict-submit-btn" class="btn btn-primary w-full py-3 mt-2">
+                            <i data-lucide="sparkles" class="icon-sm me-2"></i> Compute Health Risk Prediction
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right 7 Cols: Output Prediction Panel -->
+        <div class="col-span-7 flex-column gap-4 justify-between h-full">
+            <div class="card p-4 relative" id="prediction-result-card">
+                <div id="prediction-skeleton" class="skeleton-overlay hidden">
+                    <div class="flex-between mb-4">
+                        <div class="skeleton-block" style="width: 140px; height: 24px;"></div>
+                        <div class="skeleton-block" style="width: 90px; height: 24px; border-radius: 9999px;"></div>
+                    </div>
+                    <div class="grid grid-2 gap-4 align-center mb-4">
+                        <div class="flex-center">
+                            <div class="skeleton-block" style="width: 110px; height: 110px; border-radius: 50%;"></div>
+                        </div>
+                        <div class="flex-column gap-3">
+                            <div class="skeleton-block" style="width: 100%; height: 36px;"></div>
+                            <div class="skeleton-block" style="width: 80%; height: 20px;"></div>
+                        </div>
+                    </div>
+                    <div class="skeleton-block" style="width: 100%; height: 60px; border-radius: 10px;"></div>
+                </div>
+
+                <div id="prediction-real-content" class="fade-transition">
+                    <div class="flex-between align-center mb-4">
+                        <div class="flex-align gap-2">
+                            <h3 class="card-title text-light">Predicted Risk Outcome</h3>
+                            <span id="latency-badge" class="badge badge-accent fs-xs"><i data-lucide="clock" class="icon-xs me-1"></i> 42ms</span>
+                        </div>
+                        <span id="risk-category-badge" class="badge badge-danger">Severe Risk (Very Poor)</span>
+                    </div>
+
+                    <div class="grid grid-2 gap-4 align-center mb-4">
+                        <div class="text-center relative flex-center">
+                            <div class="risk-gauge-container">
+                                <svg class="gauge-svg" viewBox="0 0 120 120">
+                                    <circle class="gauge-bg" cx="60" cy="60" r="50"></circle>
+                                    <circle id="gauge-fill" class="gauge-progress" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="25"></circle>
+                                </svg>
+                                <div class="gauge-inner text-center">
+                                    <div id="risk-score-text" class="gauge-val font-extrabold text-red">92%</div>
+                                    <div class="gauge-lbl text-muted fs-xs">Unhealthy Risk</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex-column gap-3">
+                            <div>
+                                <div class="text-muted fs-xs text-uppercase tracking-wider">Estimated Current AQI</div>
+                                <div id="current-aqi-text" class="fs-2xl font-bold text-light">319.2</div>
+                            </div>
+                            <div>
+                                <div class="text-muted fs-xs text-uppercase tracking-wider">Health Action Recommendation</div>
+                                <div id="cost-rec-text" class="fs-sm font-semibold text-amber">Trigger Public Health Warning (τ = 0.19)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="advisory-banner" class="advisory-box advisory-red p-3 flex-align gap-3">
+                        <i data-lucide="alert-triangle" class="text-red icon-md flex-shrink-0"></i>
+                        <div id="advisory-text" class="fs-sm text-light">
+                            CRITICAL HEALTH WARNING: High risk of Severe air quality in Delhi tomorrow (AQI > 200). Sensitive groups, children, and elderly should avoid outdoor activities. N95 masks strongly recommended.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-2 gap-4 align-stretch">
+                <div class="card p-3 flex-column justify-between">
+                    <h4 class="text-light font-semibold mb-3 flex-align gap-2">
+                        <i data-lucide="trending-up" class="text-accent icon-sm"></i> 3-Day Forecast
+                    </h4>
+                    <div class="flex-column gap-2" id="forecast-container">
+                        <div class="flex-between p-2 card-panel fs-sm">
+                            <span class="text-muted">Day 1 (Tomorrow)</span>
+                            <strong id="fc-day1" class="text-amber">316.1 AQI</strong>
+                        </div>
+                        <div class="flex-between p-2 card-panel fs-sm">
+                            <span class="text-muted">Day 2</span>
+                            <strong id="fc-day2" class="text-red">309.6 AQI</strong>
+                        </div>
+                        <div class="flex-between p-2 card-panel fs-sm">
+                            <span class="text-muted">Day 3</span>
+                            <strong id="fc-day3" class="text-amber">309.2 AQI</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card p-3 flex-column justify-between">
+                    <h4 class="text-light font-semibold mb-3 flex-align gap-2">
+                        <i data-lucide="scale" class="text-amber icon-sm"></i> Top Risk Drivers
+                    </h4>
+                    <div class="flex-column gap-2" id="factors-container">
+                        <div class="p-2 card-panel fs-xs flex-between">
+                            <span class="text-light">PM₁₀ Level</span>
+                            <span class="badge badge-accent">260 µg/m³</span>
+                        </div>
+                        <div class="p-2 card-panel fs-xs flex-between">
+                            <span class="text-light">AQI Lag 3</span>
+                            <span class="badge badge-accent">348.9</span>
+                        </div>
+                        <div class="p-2 card-panel fs-xs flex-between">
+                            <span class="text-light">AQI Lag 2</span>
+                            <span class="badge badge-accent">308.4</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js 30-Day Historical Trend Card with Full 11-City Toggle Buttons -->
+    <div class="card p-4 mb-6" id="historical-chart-section">
+        <div class="flex-between align-center mb-4 flex-wrap gap-3">
+            <div>
+                <h3 class="card-title text-light flex-align gap-2">
+                    <i data-lucide="line-chart" class="text-accent icon-sm"></i> Historical 30-Day AQI Trend & Multi-City Comparison
+                </h3>
+                <p class="text-muted fs-xs">Observed CPCB air quality indices across all 11 regional monitoring stations.</p>
+            </div>
+        </div>
+        
+        <!-- Toggle buttons row for all 11 cities -->
+        <div class="flex-wrap gap-2 mb-4" id="chart-city-buttons">
+            <button class="btn btn-secondary btn-sm city-filter-btn active" data-city="Delhi">Delhi</button>
+            <button class="btn btn-secondary btn-sm city-filter-btn" data-city="Lucknow">Lucknow</button>
+            <button class="btn btn-secondary btn-sm city-filter-btn" data-city="Kanpur">Kanpur</button>
+            <button class="btn btn-secondary btn-sm city-filter-btn" data-city="Mumbai">Mumbai</button>
+            <button class="btn btn-secondary btn-sm city-filter-btn" data-city="Jaipur">Jaipur</button>
+            <button class="btn btn-secondary btn-sm city-filter-btn" data-city="Ahmedabad">Ahmedabad</button>
+            <button class="btn btn-secondary btn-sm city-filter-btn" data-city="Chennai">Chennai</button>
+            <button class="btn btn-secondary btn-sm city-filter-btn" data-city="Bengaluru">Bengaluru</button>
+            <button class="btn btn-secondary btn-sm city-filter-btn" data-city="Hyderabad">Hyderabad</button>
+            <button class="btn btn-secondary btn-sm city-filter-btn" data-city="Kolkata">Kolkata</button>
+            <button class="btn btn-secondary btn-sm city-filter-btn" data-city="Patna">Patna</button>
+        </div>
+
+        <div class="chart-wrapper" style="position: relative; height:340px; width:100%;">
+            <canvas id="trendChart"></canvas>
+        </div>
+    </div>
+</div>
+{% endblock %}

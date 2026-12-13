@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AeroRiskAI — Air Quality Health-Risk Predictor{% endblock %}</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-main text-light font-inter">
+    <!-- Navigation Header -->
+    <header class="navbar sticky-top">
+        <div class="container flex-between align-center">
+            <a href="/" class="brand-logo flex-align gap-2">
+                <div class="logo-icon">
+                    <i data-lucide="wind" class="text-accent icon-md"></i>
+                </div>
+                <span class="brand-name">AeroRisk<span class="text-accent">AI</span></span>
+            </a>
+            
+            <nav class="nav-links flex-align gap-4">
+                <a href="/" class="nav-item {% if request.path == '/' %}active{% endif %}">
+                    <i data-lucide="home" class="icon-sm me-1"></i> Overview
+                </a>
+                <a href="/dashboard" class="nav-item {% if request.path == '/dashboard' %}active{% endif %}">
+                    <i data-lucide="line-chart" class="icon-sm me-1"></i> Live Predictor
+                </a>
+                <a href="/#methodology" class="nav-item">
+                    <i data-lucide="cpu" class="icon-sm me-1"></i> Methodology
+                </a>
+                <a href="/download/excel" class="btn btn-secondary btn-sm">
+                    <i data-lucide="file-spreadsheet" class="icon-sm me-1"></i> Excel Report
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content wrapper -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer py-5 mt-6 border-top-subtle">
+        <div class="container">
+            <div class="grid grid-3 gap-5 mb-5">
+                <div>
+                    <h5 class="text-light font-bold mb-3 flex-align gap-2">
+                        <i data-lucide="shield-check" class="text-accent icon-sm"></i> AeroRiskAI Project
+                    </h5>
+                    <p class="text-muted fs-sm leading-relaxed">Multi-city air quality forecasting and health-risk predictive intelligence system designed for 11 Indian urban centers across 4 regional belts.</p>
+                </div>
+                <div>
+                    <h5 class="text-light font-bold mb-3 flex-align gap-2">
+                        <i data-lucide="layers" class="text-accent icon-sm"></i> Technology Stack
+                    </h5>
+                    <div class="flex-wrap gap-2">
+                        <span class="badge badge-neutral">Python 3.10</span>
+                        <span class="badge badge-neutral">PyTorch DL</span>
+                        <span class="badge badge-neutral">Flask Backend</span>
+                        <span class="badge badge-neutral">NumPy LogReg</span>
+                        <span class="badge badge-neutral">Scikit-Learn</span>
+                        <span class="badge badge-neutral">OpenPyXL</span>
+                        <span class="badge badge-neutral">Power BI</span>
+                        <span class="badge badge-neutral">Chart.js</span>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="text-light font-bold mb-3 flex-align gap-2">
+                        <i data-lucide="download" class="text-accent icon-sm"></i> Deliverables & Source
+                    </h5>
+                    <ul class="footer-links flex-column gap-2">
+                        <li>
+                            <a href="/download/excel" class="footer-link">
+                                <i data-lucide="file-spreadsheet" class="text-emerald icon-sm me-2"></i> Excel Workbook (aqi_dashboard.xlsx)
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/download/powerbi" class="footer-link">
+                                <i data-lucide="pie-chart" class="text-amber icon-sm me-2"></i> Power BI Dashboard (aqi_dashboard.pbix)
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/download/sample_data" class="footer-link">
+                                <i data-lucide="database" class="text-accent icon-sm me-2"></i> Cleaned Multi-City Dataset (CSV)
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://github.com" target="_blank" class="footer-link">
+                                <i data-lucide="github" class="text-accent icon-sm me-2"></i> View Source Code on GitHub
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-4 border-top-subtle flex-between flex-wrap gap-3 fs-xs text-muted">
+                <span>&copy; 2026 AeroRiskAI — Air Quality Health-Risk Predictor (Project 1).</span>
+                <span>Built with Python, PyTorch & Flask</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        });
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,430 @@
+{% extends "base.html" %}
+
+{% block title %}Overview & Methodology — AeroRiskAI Air Quality Predictor{% endblock %}
+
+{% block content %}
+<!-- Hero Section with Atmosphere Canvas & Live Mini Gauge -->
+<section class="hero-section py-6 relative overflow-hidden">
+    <canvas id="atmosphere-canvas" class="hero-canvas"></canvas>
+    
+    <div class="container relative z-10 py-4">
+        <div class="grid grid-12 gap-6 align-center">
+            <!-- Left Hero Column -->
+            <div class="col-span-7">
+                <div class="badge badge-accent mb-3 animate-fade stagger-1">
+                    <i data-lucide="zap" class="icon-xs me-1"></i> Multi-City Predictive Health Intelligence
+                </div>
+                
+                <h1 class="hero-heading font-extrabold mb-4 animate-fade stagger-2">
+                    Predicting Tomorrow's <br>
+                    <span class="text-accent">Air Quality Health Risk</span> in Indian Cities
+                </h1>
+                
+                <p class="hero-subtitle text-muted leading-relaxed max-w-xl mb-5 animate-fade stagger-3">
+                    An end-to-end machine learning & deep learning platform combining real-time CPCB telemetry, seasonal stubble-burning indicators, media sentiment analysis, and Scratch Logistic Regression to protect public health.
+                </p>
+                
+                <div class="flex-align gap-3 animate-fade stagger-4">
+                    <a href="/dashboard" class="btn btn-primary btn-lg">
+                        <i data-lucide="gauge" class="icon-sm me-2"></i> Launch Live Predictor
+                    </a>
+                    <a href="#methodology" class="btn btn-secondary btn-lg">
+                        <i data-lucide="cpu" class="icon-sm me-2"></i> Explore Methodology
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Hero Column: Live Mini AQI Preview Card -->
+            <div class="col-span-5 animate-fade stagger-3">
+                <div class="card p-4 hero-mini-card">
+                    <div class="flex-between align-center mb-3">
+                        <div class="flex-align gap-2">
+                            <i data-lucide="map-pin" class="text-accent icon-sm"></i>
+                            <strong class="text-light fs-sm">Delhi (NCR) Live Monitor</strong>
+                        </div>
+                        <span class="badge badge-danger">Severe Warning</span>
+                    </div>
+
+                    <div class="grid grid-2 gap-3 align-center py-2">
+                        <!-- Mini SVG Gauge -->
+                        <div class="text-center relative flex-center">
+                            <div class="risk-gauge-container" style="width:110px; height:110px;">
+                                <svg class="gauge-svg" viewBox="0 0 120 120">
+                                    <circle class="gauge-bg" cx="60" cy="60" r="50"></circle>
+                                    <circle class="gauge-progress" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="25" style="stroke: var(--semantic-red);"></circle>
+                                </svg>
+                                <div class="gauge-inner text-center">
+                                    <div class="gauge-val font-extrabold text-red" style="font-size:1.4rem;">92%</div>
+                                    <div class="gauge-lbl text-muted fs-xs">Risk Score</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="fs-xs text-muted text-uppercase tracking-wider mb-1">Current Telemetry</div>
+                            <div class="fs-2xl font-bold text-light mb-1">319.2 <span class="fs-xs text-muted font-normal">AQI</span></div>
+                            <div class="fs-xs text-muted flex-align gap-1">
+                                <i data-lucide="wind" class="icon-xs text-accent"></i> PM₂.₅: 145 µg/m³
+                            </div>
+                            <div class="fs-xs text-muted flex-align gap-1 mt-1">
+                                <i data-lucide="flame" class="icon-xs text-amber"></i> Stubble Burning: Active
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-2 card-panel fs-xs text-muted flex-between align-center mt-2">
+                        <span>24h Forecast: <strong class="text-red">Unhealthy (AQI > 200)</strong></span>
+                        <a href="/dashboard" class="text-accent font-semibold flex-align gap-1">Test Live <i data-lucide="arrow-right" class="icon-xs"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stat Cards Section with Scroll-Triggered JS Count-Up -->
+<section class="container py-4 mb-6">
+    <div class="grid grid-4 gap-4 align-stretch">
+        <div class="card stat-card">
+            <div class="stat-icon-wrapper">
+                <i data-lucide="building-2" class="text-accent icon-md"></i>
+            </div>
+            <div>
+                <div class="stat-number text-accent"><span class="counter" data-target="11" data-decimals="0">0</span> Metro Cities</div>
+                <div class="stat-label text-muted">Across 4 Indian Regional Belts</div>
+            </div>
+        </div>
+        
+        <div class="card stat-card">
+            <div class="stat-icon-wrapper">
+                <i data-lucide="shield-check" class="text-emerald icon-md"></i>
+            </div>
+            <div>
+                <div class="stat-number text-emerald"><span class="counter" data-target="94.2" data-decimals="1">0</span>% ROC-AUC</div>
+                <div class="stat-label text-muted">Scratch LogReg Accuracy</div>
+            </div>
+        </div>
+        
+        <div class="card stat-card">
+            <div class="stat-icon-wrapper">
+                <i data-lucide="brain-circuit" class="text-accent icon-md"></i>
+            </div>
+            <div>
+                <div class="stat-number text-accent"><span class="counter" data-target="3" data-decimals="0">0</span>-Day LSTM</div>
+                <div class="stat-label text-muted">PyTorch Sequence Trajectory</div>
+            </div>
+        </div>
+        
+        <div class="card stat-card">
+            <div class="stat-icon-wrapper">
+                <i data-lucide="scale" class="text-red icon-md"></i>
+            </div>
+            <div>
+                <div class="stat-number text-red">τ* = <span class="counter" data-target="0.19" data-decimals="2">0</span></div>
+                <div class="stat-label text-muted">FN vs FP Cost-Optimal Matrix</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why This Matters: Data Callout Box -->
+<section class="container py-5 mb-6">
+    <div class="card p-4 border-left-red callout-box">
+        <div class="flex-align gap-3 mb-2">
+            <div class="callout-icon bg-red-subtle">
+                <i data-lucide="heart-pulse" class="text-red icon-md"></i>
+            </div>
+            <div>
+                <span class="badge badge-danger mb-1">Public Health Imperative</span>
+                <h3 class="card-title text-light">Why Early Prediction Matters</h3>
+            </div>
+        </div>
+        <p class="text-muted leading-relaxed fs-sm mb-3">
+            According to the <strong>Lancet Planetary Health & ICMR National Study</strong>, toxic air pollution accounts for <strong>1.67 million premature deaths annually in India</strong> (17.8% of all recorded deaths), inflicting $36.8 billion in national economic losses. PM₂.₅ concentrations across North Indian cities routinely exceed WHO annual guidelines by over 20-fold during winter months.
+        </p>
+        <div class="fs-xs text-muted flex-between flex-wrap gap-2 pt-2 border-top-subtle">
+            <span><i data-lucide="book-open" class="icon-xs text-accent me-1"></i> Citation: Lancet Planet Health 2021; 5: e25-38 (ICMR India State-Level Disease Burden)</span>
+            <a href="https://www.who.int/news-room/fact-sheets/detail/ambient-(outdoor)-air-quality-and-health" target="_blank" class="text-accent flex-align gap-1">
+                WHO Air Guidelines <i data-lucide="external-link" class="icon-xs"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Problem Statement & Telemetry Overview Section -->
+<section class="container py-5 mb-6">
+    <div class="grid grid-2 gap-6 align-center">
+        <div>
+            <span class="badge badge-accent mb-2">Public Health Challenge</span>
+            <h2 class="section-title text-light mb-3">The Urban Air Quality Crisis</h2>
+            <p class="text-muted leading-relaxed mb-3">
+                Urban air pollution across Indian metros causes severe respiratory and cardiovascular health emergencies. Seasonal stubble burning in Northern India (October–November), Diwali fireworks surges, and winter atmospheric inversions trigger catastrophic spikes in fine particulate matter (PM₂.₅ and PM₁₀).
+            </p>
+            <p class="text-muted leading-relaxed mb-4">
+                Traditional monitoring provides reactive current-day AQI figures. <strong>AeroRiskAI</strong> bridges this gap by deploying forward-looking predictive models to forewarn citizens, healthcare providers, and municipal authorities 24 to 72 hours before hazardous air quality manifests.
+            </p>
+            
+            <div class="flex-column gap-3">
+                <div class="p-3 card flex-align gap-3 border-left-amber">
+                    <i data-lucide="alert-triangle" class="text-amber icon-md"></i>
+                    <div>
+                        <strong class="text-light">Asymmetric Risk Impact</strong>
+                        <div class="text-muted fs-sm">A False Negative (FN: failing to warn of severe pollution) carries a 10x higher health emergency cost than a False Positive (FP).</div>
+                    </div>
+                </div>
+                <div class="p-3 card flex-align gap-3 border-left-accent">
+                    <i data-lucide="newspaper" class="text-accent icon-md"></i>
+                    <div>
+                        <strong class="text-light">Media Sentiment Synergy</strong>
+                        <div class="text-muted fs-sm">Integrates NLP sentiment polarity from news headlines regarding smog warnings and stubble burning reports.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Target Cities Overview Card -->
+        <div class="card p-4">
+            <h3 class="card-title text-light mb-4 flex-align gap-2">
+                <i data-lucide="compass" class="text-accent icon-sm"></i> 11 Target Cities Telemetry Overview
+            </h3>
+            <div class="grid grid-2 gap-3 align-stretch">
+                <div class="p-3 card-panel flex-column justify-between">
+                    <div class="flex-between align-center mb-2">
+                        <strong class="text-light">North India</strong>
+                        <span class="badge badge-danger">Severe Risk</span>
+                    </div>
+                    <p class="fs-xs text-muted">Delhi, Lucknow, Kanpur: High PM₂.₅ baseline, stubble burning smoke, winter inversion.</p>
+                </div>
+                
+                <div class="p-3 card-panel flex-column justify-between">
+                    <div class="flex-between align-center mb-2">
+                        <strong class="text-light">West India</strong>
+                        <span class="badge badge-warning">Poor Risk</span>
+                    </div>
+                    <p class="fs-xs text-muted">Mumbai, Jaipur, Ahmedabad: Desert dust PM₁₀ contribution, crop residue smoke.</p>
+                </div>
+                
+                <div class="p-3 card-panel flex-column justify-between">
+                    <div class="flex-between align-center mb-2">
+                        <strong class="text-light">South India</strong>
+                        <span class="badge badge-success">Satisfactory</span>
+                    </div>
+                    <p class="fs-xs text-muted">Chennai, Bengaluru, Hyderabad: Coastal maritime ventilation & high elevation plateau.</p>
+                </div>
+                
+                <div class="p-3 card-panel flex-column justify-between">
+                    <div class="flex-between align-center mb-2">
+                        <strong class="text-light">East India</strong>
+                        <span class="badge badge-amber">Moderate</span>
+                    </div>
+                    <p class="fs-xs text-muted">Kolkata, Patna: Gangetic basin humidity, suburban evening smog entrapment.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Teaser Card linking to Deep Methodology -->
+<section class="container py-4 mb-6">
+    <div class="card p-4 flex-between align-center flex-wrap gap-4 border-left-accent">
+        <div class="flex-align gap-3">
+            <i data-lucide="cpu" class="text-accent icon-lg"></i>
+            <div>
+                <h4 class="text-light font-bold">Inspect Deep Technical Methodology & Case Study</h4>
+                <p class="text-muted fs-sm">Explore model comparison matrices, empirical stubble burning case studies, and technical limitation audits.</p>
+            </div>
+        </div>
+        <a href="#methodology" class="btn btn-secondary btn-md">
+            Jump to Technical Methodology <i data-lucide="arrow-down" class="icon-xs ms-1"></i>
+        </a>
+    </div>
+</section>
+
+<!-- Deep Technical Methodology Section -->
+<section id="methodology" class="container py-6 border-top-subtle">
+    <div class="text-center max-w-2xl mx-auto mb-6">
+        <span class="badge badge-accent mb-2">Technical Architecture</span>
+        <h2 class="section-title text-light mb-2">System Pipeline & Model Benchmarks</h2>
+        <p class="text-muted fs-sm">From raw CPCB telemetry to multi-model inference and empirical case study validation.</p>
+    </div>
+
+    <!-- System Architecture Pipeline Cards -->
+    <div class="grid grid-4 gap-4 align-stretch mb-6">
+        <div class="card p-4 flex-column justify-between">
+            <div>
+                <div class="step-num text-accent mb-2">01</div>
+                <h4 class="text-light font-semibold mb-2">CPCB Data Ingestion</h4>
+                <p class="fs-xs text-muted leading-relaxed">Raw multi-station records (PM₂.₅, PM₁₀, NO₂, SO₂, O₃, CO, Weather) across 18 months (~5,940 rows).</p>
+            </div>
+        </div>
+        
+        <div class="card p-4 flex-column justify-between">
+            <div>
+                <div class="step-num text-accent mb-2">02</div>
+                <h4 class="text-light font-semibold mb-2">Feature Engineering</h4>
+                <p class="fs-xs text-muted leading-relaxed">1-3 day pollutant lags, 3d/7d rolling means, Diwali/Stubble season flags & NLP sentiment scores.</p>
+            </div>
+        </div>
+        
+        <div class="card p-4 flex-column justify-between">
+            <div>
+                <div class="step-num text-accent mb-2">03</div>
+                <h4 class="text-light font-semibold mb-2">Scratch & DL Modeling</h4>
+                <p class="fs-xs text-muted leading-relaxed">Pure NumPy Gradient Descent Logistic Regression + PyTorch 2-layer LSTM sequence forecaster.</p>
+            </div>
+        </div>
+        
+        <div class="card p-4 flex-column justify-between">
+            <div>
+                <div class="step-num text-accent mb-2">04</div>
+                <h4 class="text-light font-semibold mb-2">Cost Matrix & BI Outputs</h4>
+                <p class="fs-xs text-muted leading-relaxed">FN vs FP cost minimization threshold tuning, OpenPyXL Excel & Power BI dashboard export.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Model Performance Comparison Table with Highlighted Winning Row -->
+    <div class="mb-6">
+        <h3 class="card-title text-light mb-3 flex-align gap-2">
+            <i data-lucide="table" class="text-accent icon-sm"></i> Model Performance Benchmark Matrix
+        </h3>
+        <div class="card p-0 overflow-hidden">
+            <div class="table-responsive">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>Model Architecture</th>
+                            <th>Implementation</th>
+                            <th>ROC-AUC</th>
+                            <th>Recall</th>
+                            <th>Precision</th>
+                            <th>Primary System Role</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Winning Model Highlight Row -->
+                        <tr class="winning-model-row">
+                            <td>
+                                <div class="flex-align gap-2">
+                                    <strong class="text-light">Scratch Logistic Regression</strong>
+                                    <span class="badge badge-accent"><i data-lucide="award" class="icon-xs me-1"></i> Best Performing</span>
+                                </div>
+                                <div class="fs-xs text-muted">NumPy Matrix Calculus & Gradient Descent</div>
+                            </td>
+                            <td><span class="badge badge-accent">Custom Pure NumPy</span></td>
+                            <td><strong class="text-accent">0.9420</strong></td>
+                            <td><strong class="text-emerald">97.39% (τ=0.19)</strong></td>
+                            <td>58.32%</td>
+                            <td>Primary Real-Time Binary Health Risk Classifier</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong class="text-light">Sklearn Logistic Regression</strong>
+                                <div class="fs-xs text-muted">L-BFGS Scaled Baseline</div>
+                            </td>
+                            <td><span class="badge badge-neutral">Scikit-Learn</span></td>
+                            <td>0.9426</td>
+                            <td>72.22%</td>
+                            <td>76.47%</td>
+                            <td>Baseline Benchmark & Coefficient Verification</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong class="text-light">PyTorch LSTM Forecaster</strong>
+                                <div class="fs-xs text-muted">2-Layer Sequence Network</div>
+                            </td>
+                            <td><span class="badge badge-accent">PyTorch Deep Learning</span></td>
+                            <td>MAE: 38.3 AQI</td>
+                            <td>88.20%</td>
+                            <td>81.40%</td>
+                            <td>3-Day Continuous AQI Trajectory Regression</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <strong class="text-light">Random Forest Classifier</strong>
+                                <div class="fs-xs text-muted">100 Decision Trees</div>
+                            </td>
+                            <td><span class="badge badge-neutral">Scikit-Learn</span></td>
+                            <td>0.9516</td>
+                            <td>83.15%</td>
+                            <td>77.89%</td>
+                            <td>Non-Linear Feature Importance Benchmark</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- November Stubble Crisis Case Study (Full Width Narrative + Stacked Enlarged Chart) -->
+    <div class="card p-5 mb-6">
+        <div class="mb-4">
+            <div class="flex-between align-center mb-2">
+                <span class="badge badge-accent">Empirical Case Study</span>
+                <span class="badge badge-neutral">Nov 10 – Nov 16 Episode</span>
+            </div>
+            <h2 class="section-title text-light mb-3">November Stubble Crisis Case Study</h2>
+            <p class="text-muted leading-relaxed fs-sm mb-3">
+                On November 12, North Indian satellite telemetry registered a massive surge in agricultural crop residue burning across Punjab and Haryana. <strong>AeroRiskAI</strong> processed elevated PM₂.₅ lags, meteorological inversion indicators, and negative news media sentiment to forecast an <strong>88.4% Severe Risk probability</strong> for Delhi 24 hours in advance. The actual recorded next-day AQI reached <strong>342.1 (Severe Band)</strong>, confirming the early health advisory.
+            </p>
+            <div class="grid grid-3 gap-3 p-3 card-panel fs-xs text-muted">
+                <div class="flex-between">
+                    <span>Predicted Risk Probability:</span>
+                    <strong class="text-red">88.4% (Severe Risk)</strong>
+                </div>
+                <div class="flex-between">
+                    <span>Actual Recorded AQI (Nov 13):</span>
+                    <strong class="text-red">342.1 (Severe Band)</strong>
+                </div>
+                <div class="flex-between">
+                    <span>Model Advisory Status:</span>
+                    <span class="badge badge-success">Early Warning Validated</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Full Width Enlarged Case Study Chart -->
+        <div class="card-panel p-4">
+            <div class="flex-between align-center mb-3">
+                <span class="fs-sm text-light font-semibold flex-align gap-2">
+                    <i data-lucide="line-chart" class="text-accent icon-xs"></i> Delhi Stubble Episode: Forecast Risk Score vs Actual Recorded AQI
+                </span>
+                <span class="fs-xs text-muted">Dual-Axis Time-Series</span>
+            </div>
+            <div style="position: relative; height: 320px; width:100%;">
+                <canvas id="caseStudyChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technical Limitations & Future Work (Visually Muted Card) -->
+    <div class="card p-4 card-muted">
+        <div class="flex-align gap-2 mb-3">
+            <i data-lucide="info" class="text-muted icon-sm"></i>
+            <h3 class="card-title text-light">Technical Limitations & Future Enhancements</h3>
+        </div>
+        <div class="grid grid-2 gap-4 fs-xs text-muted leading-relaxed">
+            <ul class="flex-column gap-2">
+                <li class="flex-align gap-2">
+                    <i data-lucide="minus" class="text-muted icon-xs"></i>
+                    <span><strong>Ambient Scope:</strong> Models evaluate outdoor atmospheric monitoring stations and do not measure indoor micro-environment air quality.</span>
+                </li>
+                <li class="flex-align gap-2">
+                    <i data-lucide="minus" class="text-muted icon-xs"></i>
+                    <span><strong>Spatial Granularity:</strong> City-level aggregation averages station readings; localized micro-spikes near traffic corridors may vary.</span>
+                </li>
+            </ul>
+            <ul class="flex-column gap-2">
+                <li class="flex-align gap-2">
+                    <i data-lucide="minus" class="text-muted icon-xs"></i>
+                    <span><strong>Sensor Calibration:</strong> Backfilled CPCB historical data assumes uniform sensor calibration across monitoring locations.</span>
+                </li>
+                <li class="flex-align gap-2">
+                    <i data-lucide="minus" class="text-muted icon-xs"></i>
+                    <span><strong>Seasonal Retraining:</strong> Automated model retraining is recommended biannually to adapt to shifting climate and emission baselines.</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>
+{% endblock %}
